@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">▲</span>
+      <span class="brand-text"><b>TUMBLE YARD</b><i>Physics Sandbox — bangun, jatuhkan, menangkan!</i></span>
+    </div>
+    <div id="presets" class="presets" aria-label="Adegan siap main"></div>
+    <div class="top-actions">
+      <button id="pause-btn" class="btn">⏸ Jeda</button>
+      <button id="reset-btn" class="btn">↺ Ulang Adegan</button>
+      <button id="clear-btn" class="btn">✕ Bersihkan</button>
+      <button id="mute-btn" class="btn">🔊 Suara Nyala</button>
+      <button id="help-btn" class="btn">? Cara Main</button>
+    </div>
+  </header>
+
+  <aside id="toolbar" class="panel" aria-label="Perkakas"></aside>
+
+  <aside id="side" class="panel">
+    <div class="score-box">
+      <div class="score-row"><span>SKOR</span><b id="score">0</b></div>
+      <div class="score-row"><span>TERBAIK</span><b id="best">0</b></div>
+      <div class="score-row"><span>OBJEK</span><b id="objects">0</b></div>
+      <div id="combo" class="combo"></div>
+    </div>
+    <h2>Tantangan</h2>
+    <div id="challenges"></div>
+    <div class="side-sliders">
+      <h2>Suasana</h2>
+      <label>Gravitasi <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"><span id="gravity-val">1.0x</span></label>
+      <label>Angin <input id="wind" type="range" min="-200" max="200" step="10" value="0"><span id="wind-val">tenang</span></label>
+      <label>Kecepatan <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"><span id="speed-val">1.0x</span></label>
+    </div>
+    <p class="side-note">Tidak ada kalah di sini — sandbox bebas. Selesaikan tantangan untuk skor, atau bangun saja sesukamu!</p>
+  </aside>
+
+  <footer id="hintbar"><span id="hint">Pilih perkakas di kiri, lalu klik halaman untuk mulai.</span></footer>
+
+  <div id="help-card" class="panel">
+    <h2>Cara Main</h2>
+    <ul>
+      <li><b>Pegang (1):</b> seret benda apa pun, lempar dengan flick cepat.</li>
+      <li><b>Bola / Bola Super (2 / 3):</b> klik untuk menjatuhkan bola. Bola super memantul jauh lebih tinggi.</li>
+      <li><b>Kotak / Papan (4 / 5):</b> klik untuk menaruh; tahan-seret papan untuk memiringkan dan memanjangkannya.</li>
+      <li><b>Roda (6):</b> menggelinding jauh — dorong ke Zona Gol di kanan bawah.</li>
+      <li><b>Balon (7):</b> naik ke atas; letuskan dengan benturan keras.</li>
+      <li><b>Pegas (8):</b> klik dua benda untuk menghubungkannya.</li>
+      <li><b>Bintang (9):</b> taruh di atas menara, jatuhkan ke tanah untuk +150.</li>
+      <li><b>Paku (0):</b> klik benda untuk memaku / melepas. <b>Hapus (X):</b> klik benda untuk menghapus.</li>
+      <li><b>Spasi</b> jeda, <b>R</b> ulang adegan, <b>C</b> bersihkan, <b>M</b> suara.</li>
+    </ul>
+    <p>Adegan siap main di atas: <b>Menara</b>, <b>Domino</b>, <b>Jembatan</b>, <b>Katapel</b>. Atur gravitasi, angin, dan kecepatan sesukamu.</p>
+    <button id="help-close" class="btn" onclick="document.getElementById('help-card').classList.remove('open')">Tutup</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
